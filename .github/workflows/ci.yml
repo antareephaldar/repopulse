@@ -24,8 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: "npm"
-
       - name: Install dependencies (zero-dependency project - skip if none)
         run: |
           if [ -f package-lock.json ] || [ -f package.json ]; then
