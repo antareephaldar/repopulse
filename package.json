@@ -1,0 +1,40 @@
+{
+  "name": "@antareephaldar/repopulse",
+  "version": "1.0.0",
+  "description": "Extract your codebase's architecture, directory tree, and key entry points into a token-budgeted, secret-redacted LLM onboarding prompt in one command.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "repopulse": "./bin/repopulse.js"
+  },
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start": "node ./bin/repopulse.js"
+  },
+  "keywords": [
+    "cli",
+    "developer-tools",
+    "llm",
+    "codebase",
+    "architecture",
+    "nodejs",
+    "zero-dependencies",
+    "git"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/antareephaldar/repopulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/antareep Haldar/repopulse/issues"
+  },
+  "homepage": "https://github.com/antareep Haldar/repopulse#readme",
+  "author": "Antareep Haldar"
+}

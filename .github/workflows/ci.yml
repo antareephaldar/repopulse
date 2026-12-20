@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        node-version: [ 18.x, 20.x, 22.x ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+
+      - name: Install dependencies (zero-dependency project - skip if none)
+        run: |
+          if [ -f package-lock.json ] || [ -f package.json ]; then
+            npm ci 2>/dev/null || true
+          fi
+
+      - name: Run test suite (node --test)
+        run: node --test
+
+      - name: Smoke test CLI help
+        run: node ./bin/repopulse.js --help
+
+      - name: Smoke test CLI stdout on this repo
+        run: node ./bin/repopulse.js --stdout --no-redact | head -n 40
